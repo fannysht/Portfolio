@@ -177,11 +177,12 @@
     "categoryPersonnel": "Personal projects",
     "categoryUniversitaire": "University projects",
     "details": "See Github",
+    "visitWebsite": "Visit website",
 
     "capillaire": {
       "title": "Pascaline Coiffure - Colmar",
       "text": "Redesign of the website for a hair salon / Hair Institute of a member of my family",
-      "status": "Development still ongoing"
+      "status": "Completed and live"
     },
     "portfolio": {
       "title": "My portfolio",

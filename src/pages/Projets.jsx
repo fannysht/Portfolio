@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { FaReact, FaJava } from "react-icons/fa";
-import { FiGithub } from "react-icons/fi";
+import { FiExternalLink, FiGithub } from "react-icons/fi";
 import {
   SiUnity,
   SiBlender,
@@ -20,7 +20,8 @@ import "../styles/projets.css";
 
 // Image des projets
 import portfolioImage from "../assets/images/Portfolio_projet_small.webp";
-import InstitutImage from "../assets/images/Institut_projet_small.webp";
+import InstitutImage from "../assets/images/Institut-projet-new-small.png";
+import InstitutImage2x from "../assets/images/Institut-projet-new.png";
 import NutrigenixImage from "../assets/images/Projet_Communication_Nutrigenix_small.webp";
 import MappingImage from "../assets/images/Projet_3D_Mapping_small.webp";
 import JeuJava from "../assets/images/Projet_Java_M2_small.webp";
@@ -36,6 +37,8 @@ const projetsData = [
     text: "projets.capillaire.text",
     status: "projets.capillaire.status",
     image: InstitutImage,
+    image2x: InstitutImage2x,
+    websiteLink: "https://www.pascaline-coiffure-colmar.fr/",
     details: false,
     logos: [
       { type: "bootstrap", name: "bi-bootstrap" },
@@ -189,7 +192,9 @@ function Card({ card, t }) {
           <div
             className="card-header custom-card-header"
             style={{
-              backgroundImage: `url(${card.image})`,
+              backgroundImage: card.image2x
+                ? `image-set(url("${card.image}") 1x, url("${card.image2x}") 2x)`
+                : `url("${card.image}")`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}
@@ -215,6 +220,17 @@ function Card({ card, t }) {
               >
                 <FiGithub className="github-icon" />
                 {t("projets.details")}
+              </a>
+            )}
+            {card.websiteLink && (
+              <a
+                className="btn-projets"
+                href={card.websiteLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FiExternalLink className="github-icon" />
+                {t("projets.visitWebsite")}
               </a>
             )}
           </div>
